@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1200, initial-scale=1.0" />
+  <title>تحديث جديد — منصة أردون الذكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background: #E2E8F0;
+      color: #0F172A;
+      width: 1200px;
+      padding: 36px;
+    }
+    .sheet {
+      background: #FFFFFF;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+    }
+    .header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 65%, #311014 100%);
+      color: #FFFFFF;
+      padding: 36px 44px 32px;
+      position: relative;
+      border-bottom: 4px solid #B91C1C;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(185, 28, 28, 0.25);
+      border: 1px solid rgba(252, 165, 165, 0.45);
+      color: #FECACA;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+    .brand {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #E2E8F0;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 8px 16px;
+      border-radius: 12px;
+    }
+    .header h1 {
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+    .heart-msg {
+      background: rgba(255, 255, 255, 0.07);
+      border-right: 4px solid #34D399;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #E2E8F0;
+    }
+    .heart-msg strong { color: #FFFFFF; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 32px 44px;
+      background: #F8FAFC;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .i-red { background: #FEF2F2; border: 1px solid #FECACA; }
+    .i-navy { background: #EFF6FF; border: 1px solid #BFDBFE; }
+    .i-green { background: #ECFDF5; border: 1px solid #A7F3D0; }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #334155;
+    }
+    .card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.4;
+    }
+    .card p {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.65;
+    }
+    .bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+    }
+    .bullets li {
+      font-size: 13px;
+      color: #1E293B;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #B91C1C;
+      flex-shrink: 0;
+    }
+
+    .bottom {
+      background: #FFFFFF;
+      padding: 24px 44px 30px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .gift-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .gift-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: #0F172A;
+      color: #34D399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .gift-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+    .gift-desc {
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.6;
+    }
+    .cta-pill {
+      background: #B91C1C;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 14px;
+      white-space: nowrap;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="header">
+      <div class="top-row">
+        <span class="pill">✨ تحديث مجاني خاص بشركة أرضون</span>
+        <span class="brand">ARDON × FT</span>
+      </div>
+      <h1>لأن نجاح «أرضون» يهمّنا… طوّرنا منصتكم لتصبح رفيق عملكم اليومي</h1>
+      <div class="heart-msg">
+        انطلاقاً من حرصنا الصادق على راحتكم وتقديراً لثقتكم الغالية، لم نكتفِ بلوحة أرقام فحسب — بل حوّلنا منصتكم إلى <strong>تطبيق متكامل يخدمكم كل صباح</strong>، يجمع لكم البريد الرسمي، العملاء المحتملين، وأصول الشركة في مكان واحد وبكل بساطة.
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-top">
+          <div class="icon-box i-red">📱</div>
+          <span class="tag">تطبيق PWA</span>
+        </div>
+        <h2>تطبيق مستقل على الجوال والكمبيوتر</h2>
+        <p>ثبّت المنصة على شاشة جوالك أو جهازك لتعمل كتطبيق رسمي سريع بدون الحاجة لفتح المتصفح كل مرة.</p>
+        <ul class="bullets">
+          <li><span class="dot"></span><span>زر تثبيت مباشر من داخل المنصة</span></li>
+          <li><span class="dot"></span><span>أيقونة خاصة باسم وشعار أرضون</span></li>
+          <li><span class="dot"></span><span>وصول فوري في أي وقت بضغطة واحدة</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="icon-box i-navy">👥</div>
+          <span class="tag">Mini CRM</span>
+        </div>
+        <h2>مركز إدارة العملاء المحتملين</h2>
+        <p>لا تضيع أي فرصة أو استفسار! سجّل وتابع كل عميل تواصل عبر الموقع أو الواتساب حتى توقيع العقد.</p>
+        <ul class="bullets">
+          <li><span class="dot"></span><span>تحديث حالة العميل (جديد ← تم التعاقد)</span></li>
+          <li><span class="dot"></span><span>زر اتصال وواتساب مباشر للعميل</span></li>
+          <li><span class="dot"></span><span>إحصائية لحظية لعدد الصفقات</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="icon-box i-green">🗂️</div>
+          <span class="tag">مركز الشركة</span>
+        </div>
+        <h2>الروابط اليومية وخزينة أصول الشركة</h2>
+        <p>كل ما تحتاجه الإدارة وفريق التسويق يومياً أصبح أمامك بضغطة زر بدون البحث بين عشرات الروابط.</p>
+        <ul class="bullets">
+          <li><span class="dot"></span><span>اختصار دائم للبريد الرسمي (Webmail)</span></li>
+          <li><span class="dot"></span><span>أداء خرائط جوجل + إنستغرام + تيك توك</span></li>
+          <li><span class="dot"></span><span>نسخ رابط التقييم والملف التعريفي PDF</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div class="gift-box">
+        <div class="gift-icon">🎁</div>
+        <div>
+          <div class="gift-title">مُفعّلة الآن مجاناً ضمن اشتراككم الحالي — بدون أي رسوم إضافية</div>
+          <div class="gift-desc">عربون شكر وتقدير لشراكتنا معكم، وسنواصل تطوير المنصة باستمرار لتكون دائماً عند حسن ظنكم.</div>
+        </div>
+      </div>
+      <div class="cta-pill">متاح الآن على منصتكم 🚀</div>
+    </div>
+  </div>
+</body>
+</html>
