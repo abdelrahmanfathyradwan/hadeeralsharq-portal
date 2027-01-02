@@ -5,7 +5,7 @@ import { LoginHero } from '@/components/auth/login-hero'
 import { QuickLogin } from '@/components/auth/quick-login'
 import { ArdonMark } from '@/components/portal/ardon-mark'
 import { LanguageSwitcher } from '@/components/portal/language-switcher'
-import { demoLoginEnabled, isDemoMode } from '@/lib/env'
+import { demoLoginEnabled, hasSupabaseEnv, isDemoMode } from '@/lib/env'
 import { getI18n } from '@/lib/i18n-server'
 import { getSession } from '@/lib/session'
 
@@ -30,7 +30,7 @@ export default async function LoginPage({
   const params = await searchParams
   const { t, lang } = await getI18n()
   const showDemo = demoLoginEnabled()
-  const isDemo = isDemoMode()
+  const showLoginForm = hasSupabaseEnv() || !isDemoMode()
 
   return (
     <div className="grid min-h-dvh bg-background lg:grid-cols-[1.06fr_1fr]">
@@ -59,7 +59,7 @@ export default async function LoginPage({
               <h2 className="mt-6 text-2xl font-bold text-foreground">{t('auth.title')}</h2>
               <p className="mt-1.5 text-pretty text-sm leading-relaxed text-muted-foreground">{t('auth.subtitle')}</p>
 
-              {!isDemo ? (
+              {showLoginForm ? (
                 <div className="mt-6">
                   <LoginForm nextPath={safeNext(params.next)} />
                 </div>

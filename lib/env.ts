@@ -31,7 +31,7 @@ export const DEMO_ACCOUNTS = {
   client: {
     email: process.env.DEMO_CLIENT_EMAIL ?? 'client@hadeer-alsharq.com',
     password: process.env.DEMO_CLIENT_PASSWORD ?? 'HadeerDemo!2026',
-    fullName: 'إدارة هدير الشرق',
+    fullName: 'أ. أحمد منصور',
   },
   admin: {
     email: process.env.DEMO_ADMIN_EMAIL ?? 'admin@hadeer-alsharq.com',
